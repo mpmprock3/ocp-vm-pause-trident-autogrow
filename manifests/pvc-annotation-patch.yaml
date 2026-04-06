@@ -1,0 +1,13 @@
+# Use this patch to annotate a PVC with the autogrow policy.
+#
+# Usage:
+#   oc patch pvc <PVC_NAME> -n vms --type=merge --patch-file manifests/pvc-annotation-patch.yaml
+#
+# Or apply the annotation directly:
+#   oc annotate pvc <PVC_NAME> trident.netapp.io/autogrowPolicy="lab-vm-autogrow" -n vms
+
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    trident.netapp.io/autogrowPolicy: "lab-vm-autogrow"

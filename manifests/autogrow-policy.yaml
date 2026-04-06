@@ -1,0 +1,19 @@
+apiVersion: trident.netapp.io/v1
+kind: TridentAutogrowPolicy
+metadata:
+  name: lab-vm-autogrow
+  namespace: trident
+spec:
+  # Maximum size the volume can grow to automatically.
+  # Set this significantly higher than the initial PVC size
+  # to allow headroom for snapshot + data churn scenarios.
+  maxSize: "50Gi"
+
+  # growBy defines how much to increase per autogrow event.
+  # Example: "2Gi" means each expansion adds 2 GB.
+  # Uncomment and adjust if you want to control step size.
+  # growBy: "2Gi"
+
+  # growAbovePercent defines the usage threshold that triggers autogrow.
+  # Default is typically ~75%. Uncomment to customize.
+  # growAbovePercent: 75
