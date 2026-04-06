@@ -49,7 +49,7 @@ Trident's **autogrow** feature monitors FlexVol usage and automatically expands 
 ### Prerequisites
 
 - OpenShift 4.x with OpenShift Virtualization installed
-- NetApp Trident operator deployed
+- NetApp Trident operator 26.02 deployed
 - A running VM with a newly attached 10 GB raw disk (visible as `/dev/vdc` in guest)
 - `oc` CLI access with cluster-admin privileges
 
